@@ -321,6 +321,44 @@ openDatabase().then(() => {
   document.getElementById('message').textContent =
     'Local database could not be opened.';
 });
+async function startScanner() {
+  const message = document.getElementById('message');
+
+  if (!document.getElementById('session').value.trim()) {
+    message.textContent = 'Enter the session name first.';
+    return;
+  }
+
+  if (typeof Html5Qrcode === 'undefined') {
+    message.textContent = 'Scanner library could not load. Connect to the internet and refresh.';
+    return;
+  }
+
+  try {
+    qrScanner = new Html5Qrcode("reader");
+
+    await qrScanner.start(
+      { facingMode: "environment" },
+      { fps: 10, qrbox: { width: 250, height: 250 } },
+      async (decodedText) => {
+        document.getElementById('qrid').value = decodedText;
+        await stopScanner();
+        await recordAttendance();
+      }
+    );
+
+    message.textContent = 'Camera scanner is ready.';
+  } catch (error) {
+    message.textContent = 'Camera could not start. Allow camera access and try again.';
+  }
+}
+
+async function stopScanner() {
+  if (qrScanner && qrScanner.isScanning) {
+    await qrScanner.stop();
+    qrScanner.clear();
+  }
+}
 </script>
 let qrScanner;
 
