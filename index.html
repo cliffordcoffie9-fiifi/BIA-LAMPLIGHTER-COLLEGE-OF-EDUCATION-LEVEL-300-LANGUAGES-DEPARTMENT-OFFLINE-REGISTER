@@ -134,7 +134,15 @@ button.secondary { background: #52647c; }
 
     <label for="qrid">Student QR Code ID</label>
     <input id="qrid" placeholder="Enter QR Code ID">
+<div id="reader" style="width:100%; margin:15px 0;"></div>
 
+<button type="button" class="secondary" onclick="startScanner()">
+  Open QR Code Scanner
+</button>
+
+<button type="button" class="secondary" onclick="stopScanner()">
+  Stop Scanner
+</button>
     <button onclick="recordAttendance()">
       Save Attendance
     </button>
@@ -156,7 +164,7 @@ button.secondary { background: #52647c; }
   </section>
 
 </main>
-
+<script src="https://unpkg.com/html5-qrcode"></script>
 <script>
 const DB_NAME = 'BIAAttendanceDB';
 const STORE = 'attendance';
@@ -314,7 +322,46 @@ openDatabase().then(() => {
     'Local database could not be opened.';
 });
 </script>
+let qrScanner;
 
+async function startScanner() {
+  const message = document.getElementById('message');
+
+  if (!document.getElementById('session').value.trim()) {
+    message.textContent = 'Enter the session name first.';
+    return;
+  }
+
+  if (typeof Html5Qrcode === 'undefined') {
+    message.textContent = 'Scanner library could not load. Connect to the internet and refresh.';
+    return;
+  }
+
+  try {
+    qrScanner = new Html5Qrcode("reader");
+
+    await qrScanner.start(
+      { facingMode: "environment" },
+      { fps: 10, qrbox: { width: 250, height: 250 } },
+      async (decodedText) => {
+        document.getElementById('qrid').value = decodedText;
+        await stopScanner();
+        await recordAttendance();
+      }
+    );
+
+    message.textContent = 'Camera scanner is ready.';
+  } catch (error) {
+    message.textContent = 'Camera could not start. Allow camera access and try again.';
+  }
+}
+
+async function stopScanner() {
+  if (qrScanner && qrScanner.isScanning) {
+    await qrScanner.stop();
+    qrScanner.clear();
+  }
+}
 <script>
 if ('serviceWorker' in navigator) {
   window.addEventListener('load', () => {
