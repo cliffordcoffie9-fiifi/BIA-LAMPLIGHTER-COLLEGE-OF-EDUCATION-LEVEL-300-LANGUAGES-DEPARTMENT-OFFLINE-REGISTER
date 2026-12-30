@@ -1,0 +1,320 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#102b55">
+<title>BIA Digital Attendance</title>
+
+<style>
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: #f2f5fa;
+  color: #172b4d;
+}
+
+header {
+  background: #102b55;
+  color: white;
+  padding: 24px 18px;
+}
+
+header h2 { margin: 0 0 8px; }
+header p { margin: 0; font-size: 14px; }
+
+main {
+  max-width: 650px;
+  margin: auto;
+  padding: 18px;
+}
+
+.card {
+  background: white;
+  border-radius: 14px;
+  padding: 18px;
+  margin-bottom: 16px;
+  box-shadow: 0 3px 12px #0000000d;
+}
+
+.status {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+}
+
+input {
+  width: 100%;
+  padding: 14px;
+  border: 1px solid #cbd5e1;
+  border-radius: 9px;
+  font-size: 16px;
+  margin: 8px 0 14px;
+}
+
+button {
+  border: 0;
+  border-radius: 9px;
+  padding: 14px;
+  width: 100%;
+  background: #1559a5;
+  color: white;
+  font-size: 16px;
+  font-weight: bold;
+  margin-top: 8px;
+}
+
+button.secondary { background: #52647c; }
+
+.stat {
+  display: flex;
+  justify-content: space-between;
+  padding: 12px 0;
+  border-bottom: 1px solid #eee;
+}
+
+.small {
+  font-size: 13px;
+  color: #64748b;
+}
+
+#message {
+  padding: 10px 0;
+  font-size: 14px;
+}
+
+.record {
+  padding: 12px 0;
+  border-bottom: 1px solid #eee;
+  overflow-wrap: anywhere;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <h2>BIA LAMPLIGHTER COLLEGE</h2>
+  <p>Digital Student Attendance System</p>
+  <p>Level 300 | B.Ed JHS Education</p>
+</header>
+
+<main>
+
+  <section class="card">
+    <div class="status">
+      <strong>System connection</strong>
+      <strong id="connection">Checking...</strong>
+    </div>
+    <p class="small">
+      Attendance records are saved on this device.
+    </p>
+  </section>
+
+  <section class="card">
+    <h3>Attendance overview</h3>
+    <div class="stat">
+      <span>Saved records</span>
+      <strong id="total">0</strong>
+    </div>
+    <div class="stat">
+      <span>Pending synchronisation</span>
+      <strong id="pending">0</strong>
+    </div>
+  </section>
+
+  <section class="card">
+    <h3>Record attendance</h3>
+
+    <label for="session">Session name</label>
+    <input id="session" placeholder="e.g. English Language">
+
+    <label for="qrid">Student QR Code ID</label>
+    <input id="qrid" placeholder="Enter QR Code ID">
+
+    <button onclick="recordAttendance()">
+      Save Attendance
+    </button>
+
+    <div id="message"></div>
+    <p class="small">
+      Camera scanning will be added in the next development stage.
+    </p>
+  </section>
+
+  <section class="card">
+    <h3>Recent attendance</h3>
+    <div id="records">
+      No attendance records yet.
+    </div>
+    <button class="secondary" onclick="exportRecords()">
+      Export attendance backup
+    </button>
+  </section>
+
+</main>
+
+<script>
+const DB_NAME = 'BIAAttendanceDB';
+const STORE = 'attendance';
+let db;
+
+function openDatabase() {
+  return new Promise((resolve, reject) => {
+    const request = indexedDB.open(DB_NAME, 1);
+
+    request.onupgradeneeded = event => {
+      const database = event.target.result;
+
+      if (!database.objectStoreNames.contains(STORE)) {
+        database.createObjectStore(STORE, {
+          keyPath: 'recordId'
+        });
+      }
+    };
+
+    request.onsuccess = () => {
+      db = request.result;
+      resolve(db);
+    };
+
+    request.onerror = () => reject(request.error);
+  });
+}
+
+function saveRecord(record) {
+  return new Promise((resolve, reject) => {
+    const transaction = db.transaction(STORE, 'readwrite');
+    transaction.objectStore(STORE).add(record);
+
+    transaction.oncomplete = resolve;
+    transaction.onerror = () => reject(transaction.error);
+  });
+}
+
+function getRecords() {
+  return new Promise((resolve, reject) => {
+    const transaction = db.transaction(STORE, 'readonly');
+    const request = transaction.objectStore(STORE).getAll();
+
+    request.onsuccess = () => resolve(request.result);
+    request.onerror = () => reject(request.error);
+  });
+}
+
+async function recordAttendance() {
+  const qr = document.getElementById('qrid').value.trim();
+  const session = document.getElementById('session').value.trim();
+  const message = document.getElementById('message');
+
+  if (!qr || !session) {
+    message.textContent =
+      'Please enter the session name and QR Code ID.';
+    return;
+  }
+
+  const records = await getRecords();
+
+  const duplicate = records.some(record =>
+    record.qrCodeId === qr &&
+    record.session === session
+  );
+
+  if (duplicate) {
+    message.textContent =
+      'This student has already been recorded for this session.';
+    return;
+  }
+
+  const record = {
+    recordId: crypto.randomUUID(),
+    qrCodeId: qr,
+    session: session,
+    timestamp: new Date().toISOString(),
+    status: 'Pending synchronisation'
+  };
+
+  try {
+    await saveRecord(record);
+    document.getElementById('qrid').value = '';
+    message.textContent = 'Attendance saved successfully!';
+    await refreshRecords();
+  } catch (error) {
+    message.textContent = 'Could not save attendance.';
+  }
+}
+
+async function refreshRecords() {
+  const records = await getRecords();
+
+  document.getElementById('total').textContent =
+    records.length;
+
+  document.getElementById('pending').textContent =
+    records.filter(r => r.status ===
+      'Pending synchronisation').length;
+
+  const container = document.getElementById('records');
+
+  if (!records.length) {
+    container.textContent = 'No attendance records yet.';
+    return;
+  }
+
+  container.innerHTML = '';
+
+  records.slice().reverse().slice(0, 10).forEach(record => {
+    const item = document.createElement('div');
+    item.className = 'record';
+
+    const date = new Date(record.timestamp).toLocaleString();
+
+    item.textContent =
+      record.qrCodeId + ' | ' + record.session +
+      ' | ' + date;
+
+    container.appendChild(item);
+  });
+}
+
+function exportRecords() {
+  getRecords().then(records => {
+    const blob = new Blob(
+      [JSON.stringify(records, null, 2)],
+      {type: 'application/json'}
+    );
+
+    const url = URL.createObjectURL(blob);
+    const link = document.createElement('a');
+
+    link.href = url;
+    link.download = 'BIA-attendance-backup.json';
+    link.click();
+
+    URL.revokeObjectURL(url);
+  });
+}
+
+function updateConnection() {
+  document.getElementById('connection').textContent =
+    navigator.onLine ? 'Online' : 'Offline';
+}
+
+window.addEventListener('online', updateConnection);
+window.addEventListener('offline', updateConnection);
+
+openDatabase().then(() => {
+  updateConnection();
+  refreshRecords();
+}).catch(() => {
+  document.getElementById('message').textContent =
+    'Local database could not be opened.';
+});
+</script>
+
+</body>
+</html>
