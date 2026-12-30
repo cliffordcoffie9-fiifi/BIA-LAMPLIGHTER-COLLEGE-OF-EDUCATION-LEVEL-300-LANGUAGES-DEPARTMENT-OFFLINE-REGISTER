@@ -410,5 +410,23 @@ if ('serviceWorker' in navigator) {
 }
 </script>
 <!-- BIA Attendance System -->
+<!-- FIREBASE CONNECTION -->
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
+
+<script>
+const firebaseConfig = {
+  apiKey: "AIzaSyA5dtZgXuSQbl55fXi9UaqhQ4T1zqYOp50",
+  authDomain: "blacoe-digital-attendance.firebaseapp.com",
+  projectId: "blacoe-digital-attendance",
+  storageBucket: "blacoe-digital-attendance.firebasestorage.app",
+  messagingSenderId: "893404333641",
+  appId: "1:893404333641:web:187fcfaa4e6d08ae046198"
+};
+
+firebase.initializeApp(firebaseConfig);
+
+const auth = firebase.auth();
+</script>
 </body>
 </html>
