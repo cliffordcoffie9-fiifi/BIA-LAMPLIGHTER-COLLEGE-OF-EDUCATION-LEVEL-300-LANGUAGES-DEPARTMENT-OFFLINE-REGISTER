@@ -7,1017 +7,872 @@
 <title>BIA Digital Attendance</title>
 
 <style>
-* {
-  box-sizing: border-box;
-}
-
-body {
-  margin: 0;
-  font-family: Arial, sans-serif;
-  background: #f2f5fa;
-  color: #172b4d;
-}
-
-header {
-  background: #102b55;
-  color: white;
-  padding: 24px 18px;
-}
-
-header h2 {
-  margin: 0 0 8px;
-}
-
-header p {
-  margin: 0;
-  font-size: 14px;
-}
-
-main {
-  max-width: 650px;
-  margin: auto;
-  padding: 18px;
-}
-
-.card {
-  background: white;
-  border-radius: 14px;
-  padding: 18px;
-  margin-bottom: 16px;
-  box-shadow: 0 3px 12px #0000000d;
-}
-
-input {
-  width: 100%;
-  padding: 14px;
-  border: 1px solid #cbd5e1;
-  border-radius: 9px;
-  font-size: 16px;
-  margin: 8px 0 14px;
-}
-
-button {
-  border: 0;
-  border-radius: 9px;
-  padding: 14px;
-  width: 100%;
-  background: #1559a5;
-  color: white;
-  font-size: 16px;
-  font-weight: bold;
-  margin-top: 8px;
-  cursor: pointer;
-}
-
-button.secondary {
-  background: #52647c;
-}
-
-.status {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 10px;
-}
-
-.stat {
-  display: flex;
-  justify-content: space-between;
-  padding: 12px 0;
-  border-bottom: 1px solid #eee;
-}
-
-.small {
-  font-size: 13px;
-  color: #64748b;
-}
-
-#message, #loginMessage {
-  padding: 10px 0;
-  font-size: 14px;
-}
-
-.record {
-  padding: 12px 0;
-  border-bottom: 1px solid #eee;
-  overflow-wrap: anywhere;
-}
-
-#loginScreen {
-  max-width: 420px;
-  margin: 40px auto;
-  padding: 25px;
-  background: white;
-  border-radius: 12px;
-  box-shadow: 0 3px 12px #0000000d;
-}
-
-#dashboard {
-  display: none;
-}
-
-#logoutBar {
-  display: flex;
-  justify-content: flex-end;
-  align-items: center;
-  padding: 15px 18px;
-  background: white;
-}
-
-#adminLogoutTop {
-  display: block !important;
-  visibility: visible !important;
-  opacity: 1 !important;
-  width: auto;
-  background: #dc2626;
-  color: white;
-  padding: 12px 20px;
-  margin: 0;
-  border-radius: 8px;
-  font-weight: bold;
-}
-
-#reader {
-  width: 100%;
-  margin: 15px 0;
-}
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial,sans-serif;background:#f2f5fa;color:#172b4d}
+header{background:#102b55;color:white;padding:24px 18px}
+header h2{margin:0 0 8px}
+header p{margin:5px 0;font-size:14px}
+main{max-width:700px;margin:auto;padding:18px}
+.card{background:white;border-radius:14px;padding:18px;margin-bottom:16px;box-shadow:0 3px 12px #0000000d}
+input,select{width:100%;padding:14px;border:1px solid #cbd5e1;border-radius:9px;font-size:16px;margin:8px 0 14px;background:white}
+label{font-weight:bold;font-size:14px}
+button{border:0;border-radius:9px;padding:14px;width:100%;background:#1559a5;color:white;font-size:15px;font-weight:bold;margin-top:8px;cursor:pointer}
+button.secondary{background:#52647c}
+button.danger{background:#dc2626}
+button.smallButton{width:auto;padding:9px 13px;margin:4px}
+.status,.stat{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.stat{padding:12px 0;border-bottom:1px solid #eee}
+.small{font-size:13px;color:#64748b}
+#message,#loginMessage{padding:10px 0;font-size:14px;overflow-wrap:anywhere}
+.record,.managementItem{padding:12px 0;border-bottom:1px solid #eee;overflow-wrap:anywhere}
+#loginScreen{max-width:420px;margin:40px auto;padding:25px;background:white;border-radius:12px;box-shadow:0 3px 12px #0000000d}
+#dashboard{display:none}
+#logoutBar{display:flex;justify-content:flex-end;padding:15px 18px;background:white}
+#adminLogoutTop{width:auto;background:#dc2626;padding:12px 20px;margin:0}
+#reader{width:100%;margin:15px 0}
+.sectionTitle{margin-top:0}
+.hidden{display:none}
 </style>
 </head>
 
 <body>
 
-<!-- ADMINISTRATOR LOGIN -->
-
 <div id="loginScreen">
-
-  <h2>BLACoE Administrator Login</h2>
-  <p>Digital Attendance System</p>
-
-  <form onsubmit="adminLogin(event)">
-
-    <label for="adminEmail">Administrator Gmail</label>
-
-    <input
-      type="email"
-      id="adminEmail"
-      placeholder="Enter your Gmail address"
-      required
-    >
-
-    <label for="adminPassword">Administrator Password</label>
-
-    <input
-      type="password"
-      id="adminPassword"
-      placeholder="Enter your password"
-      required
-    >
-
-    <button type="submit">Login</button>
-
-  </form>
-
-  <p id="loginMessage"></p>
-
+<h2>BLACoE Administrator Login</h2>
+<p>Digital Attendance System</p>
+<form onsubmit="adminLogin(event)">
+<label for="adminEmail">Administrator Gmail</label>
+<input type="email" id="adminEmail" placeholder="Enter your Gmail address" required>
+<label for="adminPassword">Administrator Password</label>
+<input type="password" id="adminPassword" placeholder="Enter your password" required>
+<button type="submit">Login</button>
+</form>
+<p id="loginMessage"></p>
 </div>
-
-
-<!-- ATTENDANCE DASHBOARD -->
 
 <div id="dashboard">
 
-  <!-- ADMINISTRATOR LOGOUT BAR -->
-
-  <div id="logoutBar">
-
-    <button
-      type="button"
-      id="adminLogoutTop"
-      onclick="adminLogout()"
-    >
-      Administrator Logout
-    </button>
-
-  </div>
-
-
-  <header>
-
-    <h2>BIA LAMPLIGHTER COLLEGE</h2>
-
-    <p>Digital Student Attendance System</p>
-
-    <p>Level 300 | B.Ed JHS Education</p>
-
-  </header>
-
-
-  <main>
-
-    <!-- SYSTEM CONNECTION -->
-
-    <section class="card">
-
-      <div class="status">
-
-        <strong>System connection</strong>
-
-        <strong id="connection">Checking...</strong>
-
-      </div>
-
-      <p class="small">
-        Attendance records are saved on this device.
-      </p>
-
-    </section>
-
-
-    <!-- ATTENDANCE OVERVIEW -->
-
-    <section class="card">
-
-      <h3>Attendance overview</h3>
-
-      <div class="stat">
-
-        <span>Saved records</span>
-
-        <strong id="total">0</strong>
-
-      </div>
-
-      <div class="stat">
-
-        <span>Pending synchronisation</span>
-
-        <strong id="pending">0</strong>
-
-      </div>
-
-    </section>
-
-
-    <!-- RECORD ATTENDANCE -->
-
-    <section class="card">
-
-      <h3>Record attendance</h3>
-
-      <label for="session">Session name</label>
-
-      <input
-        id="session"
-        placeholder="e.g. English Language"
-      >
-
-      <label for="qrid">Student QR Code ID</label>
-
-      <input
-        id="qrid"
-        placeholder="Enter QR Code ID"
-      >
-
-      <div id="reader"></div>
-
-      <button
-        type="button"
-        class="secondary"
-        onclick="startScanner()"
-      >
-        Open QR Code Scanner
-      </button>
-
-      <button
-        type="button"
-        class="secondary"
-        onclick="stopScanner()"
-      >
-        Stop Scanner
-      </button>
-
-      <button
-        type="button"
-        onclick="recordAttendance()"
-      >
-        Save Attendance
-      </button>
-
-      <div id="message"></div>
-
-    </section>
-
-
-    <!-- RECENT ATTENDANCE -->
-
-    <section class="card">
-
-      <h3>Recent attendance</h3>
-
-      <div id="records">
-        No attendance records yet.
-      </div>
-
-      <button
-        type="button"
-        class="secondary"
-        onclick="exportRecords()"
-      >
-        Export attendance backup
-      </button>
-
-    </section>
-
-  </main>
-
+<div id="logoutBar">
+<button type="button" id="adminLogoutTop" onclick="adminLogout()">Administrator Logout</button>
 </div>
 
+<header>
+<h2 id="collegeTitle">BIA LAMPLIGHTER COLLEGE OF EDUCATION</h2>
+<p>Digital Student Attendance System</p>
+<p id="academicYear"></p>
+</header>
 
-<!-- QR SCANNER LIBRARY -->
+<main>
+
+<section class="card">
+<div class="status">
+<strong>System connection</strong>
+<strong id="connection">Checking...</strong>
+</div>
+<p class="small">Attendance records are stored on this device and synchronised with Google Sheets when online.</p>
+</section>
+
+<section class="card">
+<h3 class="sectionTitle">Attendance overview</h3>
+<div class="stat"><span>Saved records</span><strong id="total">0</strong></div>
+<div class="stat"><span>Pending synchronisation</span><strong id="pending">0</strong></div>
+<button class="secondary" onclick="syncPendingRecords()">Synchronise pending records</button>
+</section>
+
+<section class="card">
+<h3 class="sectionTitle">Record attendance</h3>
+
+<label for="attendanceLevel">Select Level</label>
+<select id="attendanceLevel" onchange="filterAttendanceCourses()">
+<option value="">Loading levels...</option>
+</select>
+
+<label for="attendanceProgramme">Select Programme</label>
+<select id="attendanceProgramme" onchange="filterAttendanceCourses()">
+<option value="">Select programme</option>
+</select>
+
+<label for="attendanceCourse">Select Course</label>
+<select id="attendanceCourse">
+<option value="">Select course</option>
+</select>
+
+<label for="attendanceLecturer">Select Lecturer</label>
+<select id="attendanceLecturer">
+<option value="">Select lecturer</option>
+</select>
+
+<label for="qrid">Student QR Code ID</label>
+<input id="qrid" placeholder="Enter or scan student QR Code ID">
+
+<div id="reader"></div>
+
+<button type="button" class="secondary" onclick="startScanner()">Open QR Code Scanner</button>
+<button type="button" class="secondary" onclick="stopScanner()">Stop Scanner</button>
+<button type="button" onclick="recordAttendance()">Save Attendance</button>
+<div id="message"></div>
+</section>
+
+<section class="card">
+<h3 class="sectionTitle">Recent attendance</h3>
+<div id="records">No attendance records yet.</div>
+<button class="secondary" onclick="exportRecords()">Export attendance backup</button>
+</section>
+
+<section class="card">
+<h3 class="sectionTitle">Manage Levels</h3>
+<label for="levelName">Level name</label>
+<input id="levelName" placeholder="e.g. Level 100">
+<button onclick="addLevel()">Add Level</button>
+<label for="manageLevelSelect">Select a level to edit or delete</label>
+<select id="manageLevelSelect"></select>
+<input id="editLevelName" placeholder="Enter new level name">
+<button class="secondary" onclick="editLevel()">Update Selected Level</button>
+<button class="danger" onclick="removeLevel()">Delete Selected Level</button>
+</section>
+
+<section class="card">
+<h3 class="sectionTitle">Manage Programmes</h3>
+<label for="programmeName">Programme name</label>
+<input id="programmeName" placeholder="e.g. B.Ed JHS Education">
+<button onclick="addProgramme()">Add Programme</button>
+<label for="manageProgrammeSelect">Select a programme to edit or delete</label>
+<select id="manageProgrammeSelect"></select>
+<input id="editProgrammeName" placeholder="Enter new programme name">
+<button class="secondary" onclick="editProgramme()">Update Selected Programme</button>
+<button class="danger" onclick="removeProgramme()">Delete Selected Programme</button>
+</section>
+
+<section class="card">
+<h3 class="sectionTitle">Manage Courses</h3>
+<label for="newCourseName">Course name</label>
+<input id="newCourseName" placeholder="Enter course name">
+<label for="newCourseLevel">Level</label>
+<select id="newCourseLevel"></select>
+<label for="newCourseProgramme">Programme</label>
+<select id="newCourseProgramme"></select>
+<button onclick="addCourse()">Add Course</button>
+
+<hr>
+<label for="manageCourseSelect">Select a course to edit or delete</label>
+<select id="manageCourseSelect"></select>
+<label for="editCourseName">Course name</label>
+<input id="editCourseName" placeholder="Course name">
+<label for="editCourseLevel">Level</label>
+<select id="editCourseLevel"></select>
+<label for="editCourseProgramme">Programme</label>
+<select id="editCourseProgramme"></select>
+<button class="secondary" onclick="editCourse()">Update Selected Course</button>
+<button class="danger" onclick="removeCourse()">Delete Selected Course</button>
+</section>
+
+<section class="card">
+<h3 class="sectionTitle">Manage Lecturers</h3>
+<label for="newLecturerName">Lecturer name</label>
+<input id="newLecturerName" placeholder="Enter lecturer's full name">
+<label for="newLecturerPhone">Phone number</label>
+<input id="newLecturerPhone" type="tel" placeholder="Enter phone number">
+<button onclick="addLecturer()">Add Lecturer</button>
+
+<hr>
+<label for="manageLecturerSelect">Select a lecturer to edit or delete</label>
+<select id="manageLecturerSelect"></select>
+<label for="editLecturerName">Lecturer name</label>
+<input id="editLecturerName" placeholder="Lecturer name">
+<label for="editLecturerPhone">Phone number</label>
+<input id="editLecturerPhone" type="tel" placeholder="Phone number">
+<button class="secondary" onclick="editLecturer()">Update Selected Lecturer</button>
+<button class="danger" onclick="removeLecturer()">Delete Selected Lecturer</button>
+</section>
+
+</main>
+</div>
 
 <script src="https://unpkg.com/html5-qrcode"></script>
-
-
-<!-- FIREBASE LIBRARIES -->
-
 <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
-
 <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
 
-
 <script>
-
-// ======================================
-// GOOGLE APPS SCRIPT API
-// ======================================
-
 const API_URL = "https://script.google.com/macros/s/AKfycbx6vFCyoERD8jlMKTOZsMvoabaGFnkGWuZVK5RYxsFS2ikDMsIOyAJJh1glf_tlcufbQg/exec";
 
-
-// ======================================
-// FIREBASE CONFIGURATION
-// ======================================
-
 const firebaseConfig = {
-
   apiKey: "AIzaSyA5dtZgXuSQbl55fXi9UaqhQ4T1zqYOp50",
-
   authDomain: "blacoe-digital-attendance.firebaseapp.com",
-
   projectId: "blacoe-digital-attendance",
-
   storageBucket: "blacoe-digital-attendance.firebasestorage.app",
-
   messagingSenderId: "893404333641",
-
   appId: "1:893404333641:web:187fcfaa4e6d08ae046198"
-
 };
 
-
 firebase.initializeApp(firebaseConfig);
-
 const auth = firebase.auth();
 
+const DB_NAME = 'BIAAttendanceDB';
+const STORE = 'attendance';
+let db;
+let qrScanner;
+let initialData = {
+  levels: [],
+  programmes: [],
+  courses: [],
+  lecturers: [],
+  collegeName: '',
+  academicYear: ''
+};
 
-// ======================================
-// ADMINISTRATOR LOGIN
-// ======================================
+function showMessage(text) {
+  document.getElementById('message').textContent = text;
+}
+
+async function apiRequest(action, details = {}) {
+  const user = auth.currentUser;
+  if (!user) throw new Error('Please log in as administrator.');
+
+  const idToken = await user.getIdToken();
+
+  const response = await fetch(API_URL, {
+    method: 'POST',
+    body: JSON.stringify({
+      action: action,
+      idToken: idToken,
+      ...details
+    })
+  });
+
+  const result = await response.json();
+
+  if (!result.success) {
+    throw new Error(result.message || 'The request failed.');
+  }
+
+  return result;
+}
 
 async function adminLogin(event) {
-
   event.preventDefault();
-
-  const email =
-    document.getElementById('adminEmail').value.trim();
-
-  const password =
-    document.getElementById('adminPassword').value;
-
-  const message =
-    document.getElementById('loginMessage');
-
+  const message = document.getElementById('loginMessage');
   message.textContent = 'Signing in...';
 
   try {
-
     await auth.signInWithEmailAndPassword(
-      email,
-      password
+      document.getElementById('adminEmail').value.trim(),
+      document.getElementById('adminPassword').value
     );
-
     message.textContent = 'Login successful.';
-
   } catch (error) {
-
-    console.error('Login error:', error);
-
-    message.textContent =
-      'Login failed. Check your Gmail and password.';
-
+    console.error(error);
+    message.textContent = 'Login failed. Check your Gmail and password.';
   }
-
 }
-
-
-// ======================================
-// ADMINISTRATOR LOGOUT
-// ======================================
 
 async function adminLogout() {
-
   try {
-
     await stopScanner();
-
     await auth.signOut();
-
     document.getElementById('loginMessage').textContent =
       'You have successfully logged out.';
-
   } catch (error) {
-
-    console.error('Logout error:', error);
-
-    const message =
-      document.getElementById('message');
-
-    if (message) {
-
-      message.textContent =
-        'Could not log out. Please try again.';
-
-    }
-
+    showMessage('Could not log out. Please try again.');
   }
-
 }
 
-
-// ======================================
-// CONTROL ACCESS TO DASHBOARD
-// ======================================
-
-auth.onAuthStateChanged(user => {
-
-  const loginScreen =
-    document.getElementById('loginScreen');
-
-  const dashboard =
-    document.getElementById('dashboard');
-
-  const logoutButton =
-    document.getElementById('adminLogoutTop');
+auth.onAuthStateChanged(async user => {
+  document.getElementById('loginScreen').style.display = user ? 'none' : 'block';
+  document.getElementById('dashboard').style.display = user ? 'block' : 'none';
 
   if (user) {
-
-    // Hide login screen
-
-    loginScreen.style.display = 'none';
-
-
-    // Show dashboard
-
-    dashboard.style.display = 'block';
-
-
-    // Force logout button to remain visible
-
-    logoutButton.style.display = 'block';
-
-    logoutButton.style.visibility = 'visible';
-
-    logoutButton.style.opacity = '1';
-
-
-    // Open local attendance database
-
-    openDatabase().then(() => {
-
+    try {
+      await openDatabase();
       updateConnection();
-
-      refreshRecords();
-
-    }).catch(error => {
-
-      console.error('Database error:', error);
-
-      document.getElementById('message').textContent =
-        'Local database could not be opened.';
-
-    });
-
-  } else {
-
-    // Hide dashboard
-
-    dashboard.style.display = 'none';
-
-
-    // Show administrator login
-
-    loginScreen.style.display = 'block';
-
+      await loadInitialData();
+      await refreshRecords();
+      await syncPendingRecords();
+    } catch (error) {
+      console.error(error);
+      showMessage('Setup problem: ' + error.message);
+    }
   }
-
 });
 
-
-// ======================================
-// LOCAL ATTENDANCE DATABASE
-// ======================================
-
-const DB_NAME = 'BIAAttendanceDB';
-
-const STORE = 'attendance';
-
-let db;
-
-let qrScanner;
-
-
 function openDatabase() {
-
   return new Promise((resolve, reject) => {
-
     const request = indexedDB.open(DB_NAME, 1);
 
     request.onupgradeneeded = event => {
-
       const database = event.target.result;
-
       if (!database.objectStoreNames.contains(STORE)) {
-
-        database.createObjectStore(STORE, {
-          keyPath: 'recordId'
-        });
-
+        database.createObjectStore(STORE, { keyPath: 'recordId' });
       }
-
     };
 
     request.onsuccess = () => {
-
       db = request.result;
-
       resolve(db);
-
     };
 
-    request.onerror = () => {
-
-      reject(request.error);
-
-    };
-
+    request.onerror = () => reject(request.error);
   });
-
 }
-
-
-// ======================================
-// SAVE LOCAL ATTENDANCE RECORD
-// ======================================
 
 function saveRecord(record) {
-
   return new Promise((resolve, reject) => {
-
-    const transaction = db.transaction(
-      STORE,
-      'readwrite'
-    );
-
-    transaction.objectStore(STORE).add(record);
-
+    const transaction = db.transaction(STORE, 'readwrite');
+    transaction.objectStore(STORE).put(record);
     transaction.oncomplete = resolve;
-
-    transaction.onerror = () => {
-
-      reject(transaction.error);
-
-    };
-
+    transaction.onerror = () => reject(transaction.error);
   });
-
 }
-
-
-// ======================================
-// GET ATTENDANCE RECORDS
-// ======================================
 
 function getRecords() {
-
   return new Promise((resolve, reject) => {
-
-    const transaction = db.transaction(
-      STORE,
-      'readonly'
-    );
-
-    const request =
-      transaction.objectStore(STORE).getAll();
-
-    request.onsuccess = () => {
-
-      resolve(request.result);
-
-    };
-
-    request.onerror = () => {
-
-      reject(request.error);
-
-    };
-
+    const transaction = db.transaction(STORE, 'readonly');
+    const request = transaction.objectStore(STORE).getAll();
+    request.onsuccess = () => resolve(request.result);
+    request.onerror = () => reject(request.error);
   });
-
 }
 
+async function loadInitialData() {
+  const result = await apiRequest('getInitialData');
 
-// ======================================
-// RECORD ATTENDANCE AND SYNC WITH SHEETS
-// ======================================
+  initialData = result;
 
-async function recordAttendance() {
+  document.getElementById('collegeTitle').textContent =
+    result.collegeName || 'BIA LAMPLIGHTER COLLEGE OF EDUCATION';
 
-  const qr =
-    document.getElementById('qrid').value.trim();
+  document.getElementById('academicYear').textContent =
+    result.academicYear ? 'Academic Year: ' + result.academicYear : '';
 
-  const session =
-    document.getElementById('session').value.trim();
+  fillSelect('attendanceLevel', result.levels, 'Select level');
+  fillSelect('attendanceProgramme', result.programmes, 'Select programme');
+  fillSelect('manageLevelSelect', result.levels, 'Select level');
+  fillSelect('manageProgrammeSelect', result.programmes, 'Select programme');
+  fillSelect('newCourseLevel', result.levels, 'Select level');
+  fillSelect('editCourseLevel', result.levels, 'Select level');
+  fillSelect('newCourseProgramme', result.programmes, 'Select programme');
+  fillSelect('editCourseProgramme', result.programmes, 'Select programme');
 
-  const message =
-    document.getElementById('message');
+  populateLecturers();
+  populateManagementLists();
+  filterAttendanceCourses();
+}
 
+function fillSelect(id, values, firstText) {
+  const select = document.getElementById(id);
+  select.innerHTML = '';
 
-  // Check required information
+  const first = document.createElement('option');
+  first.value = '';
+  first.textContent = firstText;
+  select.appendChild(first);
 
-  if (!qr || !session) {
+  (values || []).forEach(value => {
+    const option = document.createElement('option');
+    option.value = value;
+    option.textContent = value;
+    select.appendChild(option);
+  });
+}
 
-    message.textContent =
-      'Please enter the session name and QR Code ID.';
+function populateLecturers() {
+  const select = document.getElementById('attendanceLecturer');
+  select.innerHTML = '<option value="">Select lecturer</option>';
 
-    return;
+  initialData.lecturers.forEach(lecturer => {
+    const option = document.createElement('option');
+    option.value = lecturer.lecturerName;
+    option.textContent = lecturer.lecturerName;
+    select.appendChild(option);
+  });
+}
 
-  }
+function filterAttendanceCourses() {
+  const level = document.getElementById('attendanceLevel').value;
+  const programme = document.getElementById('attendanceProgramme').value;
+  const select = document.getElementById('attendanceCourse');
 
+  select.innerHTML = '<option value="">Select course</option>';
 
-  // Check administrator login
+  initialData.courses
+    .filter(course =>
+      course.level === level &&
+      course.programme === programme
+    )
+    .forEach(course => {
+      const option = document.createElement('option');
+      option.value = course.courseId;
+      option.textContent = course.courseName;
+      option.dataset.name = course.courseName;
+      select.appendChild(option);
+    });
+}
 
-  const user = auth.currentUser;
+function populateManagementLists() {
+  const courses = document.getElementById('manageCourseSelect');
+  courses.innerHTML = '<option value="">Select course</option>';
 
-  if (!user) {
+  initialData.courses.forEach(course => {
+    const option = document.createElement('option');
+    option.value = course.courseId;
+    option.textContent = course.courseName + ' — ' + course.level + ' — ' + course.programme;
+    courses.appendChild(option);
+  });
 
-    message.textContent =
-      'Please log in as administrator first.';
+  const lecturers = document.getElementById('manageLecturerSelect');
+  lecturers.innerHTML = '<option value="">Select lecturer</option>';
 
-    return;
+  initialData.lecturers.forEach(lecturer => {
+    const option = document.createElement('option');
+    option.value = lecturer.lecturerId;
+    option.textContent = lecturer.lecturerName;
+    lecturers.appendChild(option);
+  });
+}
 
-  }
+document.getElementById('manageLevelSelect').addEventListener('change', () => {
+  document.getElementById('editLevelName').value =
+    document.getElementById('manageLevelSelect').value;
+});
 
+document.getElementById('manageProgrammeSelect').addEventListener('change', () => {
+  document.getElementById('editProgrammeName').value =
+    document.getElementById('manageProgrammeSelect').value;
+});
+
+document.getElementById('manageCourseSelect').addEventListener('change', () => {
+  const course = initialData.courses.find(item =>
+    item.courseId === document.getElementById('manageCourseSelect').value
+  );
+
+  if (!course) return;
+
+  document.getElementById('editCourseName').value = course.courseName;
+  document.getElementById('editCourseLevel').value = course.level;
+  document.getElementById('editCourseProgramme').value = course.programme;
+});
+
+document.getElementById('manageLecturerSelect').addEventListener('change', () => {
+  const lecturer = initialData.lecturers.find(item =>
+    item.lecturerId === document.getElementById('manageLecturerSelect').value
+  );
+
+  if (!lecturer) return;
+
+  document.getElementById('editLecturerName').value = lecturer.lecturerName;
+  document.getElementById('editLecturerPhone').value = lecturer.phoneNumber || '';
+});
+
+async function refreshManagementData() {
+  await loadInitialData();
+}
+
+async function addLevel() {
+  const value = document.getElementById('levelName').value.trim();
+  if (!value) return alert('Enter a level name.');
 
   try {
+    const result = await apiRequest('addLevel', { value });
+    alert(result.message);
+    document.getElementById('levelName').value = '';
+    await refreshManagementData();
+  } catch (error) {
+    alert(error.message);
+  }
+}
 
-    message.textContent =
-      'Verifying administrator and sending attendance...';
+async function editLevel() {
+  const oldValue = document.getElementById('manageLevelSelect').value;
+  const value = document.getElementById('editLevelName').value.trim();
+  if (!oldValue || !value) return alert('Select a level and enter its new name.');
 
+  try {
+    const result = await apiRequest('updateLevel', { oldValue, value });
+    alert(result.message);
+    await refreshManagementData();
+  } catch (error) {
+    alert(error.message);
+  }
+}
 
-    // Get Firebase authentication token
+async function removeLevel() {
+  const oldValue = document.getElementById('manageLevelSelect').value;
+  if (!oldValue) return alert('Select a level first.');
+  if (!confirm('Delete this level? Existing attendance records will remain.')) return;
 
-    const idToken = await user.getIdToken();
+  try {
+    const result = await apiRequest('deleteLevel', { oldValue });
+    alert(result.message);
+    await refreshManagementData();
+  } catch (error) {
+    alert(error.message);
+  }
+}
 
+async function addProgramme() {
+  const value = document.getElementById('programmeName').value.trim();
+  if (!value) return alert('Enter a programme name.');
 
-    // Send attendance to Google Apps Script
+  try {
+    const result = await apiRequest('addProgramme', { value });
+    alert(result.message);
+    document.getElementById('programmeName').value = '';
+    await refreshManagementData();
+  } catch (error) {
+    alert(error.message);
+  }
+}
 
-    const response = await fetch(API_URL, {
+async function editProgramme() {
+  const oldValue = document.getElementById('manageProgrammeSelect').value;
+  const value = document.getElementById('editProgrammeName').value.trim();
+  if (!oldValue || !value) return alert('Select a programme and enter its new name.');
 
-      method: 'POST',
+  try {
+    const result = await apiRequest('updateProgramme', { oldValue, value });
+    alert(result.message);
+    await refreshManagementData();
+  } catch (error) {
+    alert(error.message);
+  }
+}
 
-      body: JSON.stringify({
+async function removeProgramme() {
+  const oldValue = document.getElementById('manageProgrammeSelect').value;
+  if (!oldValue) return alert('Select a programme first.');
+  if (!confirm('Delete this programme? Existing attendance records will remain.')) return;
 
-        action: 'recordAttendance',
+  try {
+    const result = await apiRequest('deleteProgramme', { oldValue });
+    alert(result.message);
+    await refreshManagementData();
+  } catch (error) {
+    alert(error.message);
+  }
+}
 
-        idToken: idToken,
+async function addCourse() {
+  const courseName = document.getElementById('newCourseName').value.trim();
+  const level = document.getElementById('newCourseLevel').value;
+  const programme = document.getElementById('newCourseProgramme').value;
 
-        sessionId: session,
+  if (!courseName || !level || !programme) {
+    return alert('Enter the course name, level and programme.');
+  }
 
-        qrCodeId: qr
+  try {
+    const result = await apiRequest('addCourse', { courseName, level, programme });
+    alert(result.message);
+    document.getElementById('newCourseName').value = '';
+    await refreshManagementData();
+  } catch (error) {
+    alert(error.message);
+  }
+}
 
-      })
+async function editCourse() {
+  const courseId = document.getElementById('manageCourseSelect').value;
+  const courseName = document.getElementById('editCourseName').value.trim();
+  const level = document.getElementById('editCourseLevel').value;
+  const programme = document.getElementById('editCourseProgramme').value;
 
+  if (!courseId || !courseName || !level || !programme) {
+    return alert('Select a course and complete all course details.');
+  }
+
+  try {
+    const result = await apiRequest('updateCourse', {
+      courseId, courseName, level, programme
+    });
+    alert(result.message);
+    await refreshManagementData();
+  } catch (error) {
+    alert(error.message);
+  }
+}
+
+async function removeCourse() {
+  const courseId = document.getElementById('manageCourseSelect').value;
+  if (!courseId) return alert('Select a course first.');
+  if (!confirm('Delete this course? Existing attendance records will remain.')) return;
+
+  try {
+    const result = await apiRequest('deleteCourse', { courseId });
+    alert(result.message);
+    await refreshManagementData();
+  } catch (error) {
+    alert(error.message);
+  }
+}
+
+async function addLecturer() {
+  const lecturerName = document.getElementById('newLecturerName').value.trim();
+  const phoneNumber = document.getElementById('newLecturerPhone').value.trim();
+
+  if (!lecturerName || !phoneNumber) {
+    return alert('Enter the lecturer name and phone number.');
+  }
+
+  try {
+    const result = await apiRequest('addLecturer', { lecturerName, phoneNumber });
+    alert(result.message);
+    document.getElementById('newLecturerName').value = '';
+    document.getElementById('newLecturerPhone').value = '';
+    await refreshManagementData();
+  } catch (error) {
+    alert(error.message);
+  }
+}
+
+async function editLecturer() {
+  const lecturerId = document.getElementById('manageLecturerSelect').value;
+  const lecturerName = document.getElementById('editLecturerName').value.trim();
+  const phoneNumber = document.getElementById('editLecturerPhone').value.trim();
+
+  if (!lecturerId || !lecturerName || !phoneNumber) {
+    return alert('Select a lecturer and complete the details.');
+  }
+
+  try {
+    const result = await apiRequest('updateLecturer', {
+      lecturerId, lecturerName, phoneNumber
+    });
+    alert(result.message);
+    await refreshManagementData();
+  } catch (error) {
+    alert(error.message);
+  }
+}
+
+async function removeLecturer() {
+  const lecturerId = document.getElementById('manageLecturerSelect').value;
+  if (!lecturerId) return alert('Select a lecturer first.');
+  if (!confirm('Delete this lecturer? Existing attendance records will remain.')) return;
+
+  try {
+    const result = await apiRequest('deleteLecturer', { lecturerId });
+    alert(result.message);
+    await refreshManagementData();
+  } catch (error) {
+    alert(error.message);
+  }
+}
+
+async function recordAttendance() {
+  const level = document.getElementById('attendanceLevel').value;
+  const programme = document.getElementById('attendanceProgramme').value;
+  const courseSelect = document.getElementById('attendanceCourse');
+  const course = courseSelect.options[courseSelect.selectedIndex]?.dataset.name || '';
+  const lecturerName = document.getElementById('attendanceLecturer').value;
+  const qr = document.getElementById('qrid').value.trim();
+
+  if (!level || !programme || !course || !lecturerName || !qr) {
+    showMessage('Please select the level, programme, course and lecturer, and enter the student QR code.');
+    return;
+  }
+
+  const record = {
+    recordId: crypto.randomUUID(),
+    qrCodeId: qr,
+    session: course,
+    level: level,
+    programme: programme,
+    lecturerName: lecturerName,
+    timestamp: new Date().toISOString(),
+    status: 'Pending synchronisation'
+  };
+
+  try {
+    showMessage('Sending attendance to Google Sheets...');
+
+    const result = await apiRequest('recordAttendance', {
+      sessionId: course,
+      qrCodeId: qr,
+      lecturerName: lecturerName
     });
 
-
-    // Read API response
-
-    const result = await response.json();
-
-
-    // Check server response
-
-    if (!result.success) {
-
-      throw new Error(
-        result.message || 'Attendance could not be recorded.'
-      );
-
-    }
-
-
-    // Save local backup after successful server response
-
-    const record = {
-
-      recordId: crypto.randomUUID(),
-
-      qrCodeId: qr,
-
-      session: session,
-
-      timestamp: new Date().toISOString(),
-
-      status: 'Synchronized'
-
-    };
-
-
+    record.status = 'Synchronized';
+    record.studentName = result.studentName || '';
     await saveRecord(record);
 
-
-    // Clear QR input
-
     document.getElementById('qrid').value = '';
-
-
-    // Show success message
-
-    message.textContent =
-      'SUCCESS! Attendance recorded in Google Sheets.';
-
-
-    // Refresh attendance overview
-
+    showMessage('SUCCESS! Attendance recorded for ' + (result.studentName || 'student') + '.');
     await refreshRecords();
 
   } catch (error) {
+    console.error(error);
 
-    console.error('Attendance error:', error);
-
-    message.textContent =
-      'Attendance failed: ' + error.message;
-
+    if (!navigator.onLine || error instanceof TypeError) {
+      try {
+        await saveRecord(record);
+        document.getElementById('qrid').value = '';
+        showMessage('Internet unavailable. Attendance saved on this device and marked for synchronisation.');
+        await refreshRecords();
+      } catch (saveError) {
+        showMessage('Could not save attendance on this device: ' + saveError.message);
+      }
+    } else {
+      showMessage('Attendance failed: ' + error.message);
+    }
   }
-
 }
 
-
-// ======================================
-// DISPLAY ATTENDANCE
-// ======================================
-
-async function refreshRecords() {
+async function syncPendingRecords() {
+  if (!auth.currentUser || !navigator.onLine || !db) return;
 
   const records = await getRecords();
+  const pendingRecords = records.filter(record =>
+    record.status === 'Pending synchronisation'
+  );
 
+  if (!pendingRecords.length) {
+    await refreshRecords();
+    return;
+  }
 
-  document.getElementById('total').textContent =
-    records.length;
+  showMessage('Synchronising ' + pendingRecords.length + ' pending record(s)...');
 
+  for (const record of pendingRecords) {
+    try {
+      const result = await apiRequest('recordAttendance', {
+        sessionId: record.session,
+        qrCodeId: record.qrCodeId,
+        lecturerName: record.lecturerName || 'Not recorded',
+        timestamp: record.timestamp
+      });
 
+      record.status = 'Synchronized';
+      record.studentName = result.studentName || record.studentName || '';
+      await saveRecord(record);
+
+    } catch (error) {
+      if (error.message &&
+          error.message.toLowerCase().includes('already recorded')) {
+        record.status = 'Synchronized';
+        await saveRecord(record);
+      } else {
+        console.error('Pending sync error:', error);
+      }
+    }
+  }
+
+  await refreshRecords();
+  showMessage('Synchronisation check completed.');
+}
+
+async function refreshRecords() {
+  const records = await getRecords();
+
+  document.getElementById('total').textContent = records.length;
   document.getElementById('pending').textContent =
     records.filter(record =>
       record.status === 'Pending synchronisation'
     ).length;
 
-
-  const container =
-    document.getElementById('records');
-
-
-  if (!records.length) {
-
-    container.textContent =
-      'No attendance records yet.';
-
-    return;
-
-  }
-
-
+  const container = document.getElementById('records');
   container.innerHTML = '';
 
+  if (!records.length) {
+    container.textContent = 'No attendance records yet.';
+    return;
+  }
 
   records.slice().reverse().slice(0, 10).forEach(record => {
-
     const item = document.createElement('div');
-
     item.className = 'record';
 
-
-    const date =
-      new Date(record.timestamp).toLocaleString();
-
+    const date = new Date(record.timestamp).toLocaleString();
 
     item.textContent =
-      record.qrCodeId + ' | ' +
-      record.session + ' | ' + date;
-
+      (record.studentName || record.qrCodeId) + ' | ' +
+      record.session + ' | ' +
+      date + ' | ' +
+      record.status;
 
     container.appendChild(item);
-
   });
-
 }
-
-
-// ======================================
-// EXPORT ATTENDANCE BACKUP
-// ======================================
 
 function exportRecords() {
-
   getRecords().then(records => {
-
     const blob = new Blob(
-
       [JSON.stringify(records, null, 2)],
-
       { type: 'application/json' }
-
     );
 
-
     const url = URL.createObjectURL(blob);
-
-
     const link = document.createElement('a');
-
     link.href = url;
-
     link.download = 'BIA-attendance-backup.json';
-
     link.click();
-
-
     URL.revokeObjectURL(url);
-
   }).catch(error => {
-
-    console.error('Export error:', error);
-
-    alert('Could not export attendance records.');
-
+    alert('Could not export attendance records: ' + error.message);
   });
-
 }
-
-
-// ======================================
-// INTERNET CONNECTION STATUS
-// ======================================
 
 function updateConnection() {
-
   document.getElementById('connection').textContent =
     navigator.onLine ? 'Online' : 'Offline';
-
 }
 
-
-window.addEventListener('online', updateConnection);
+window.addEventListener('online', () => {
+  updateConnection();
+  syncPendingRecords();
+});
 
 window.addEventListener('offline', updateConnection);
 
-
-// ======================================
-// QR CODE SCANNER
-// ======================================
-
 async function startScanner() {
+  const level = document.getElementById('attendanceLevel').value;
+  const programme = document.getElementById('attendanceProgramme').value;
+  const course = document.getElementById('attendanceCourse').value;
+  const lecturer = document.getElementById('attendanceLecturer').value;
 
-  const message =
-    document.getElementById('message');
-
-
-  if (!document.getElementById('session').value.trim()) {
-
-    message.textContent =
-      'Enter the session name first.';
-
+  if (!level || !programme || !course || !lecturer) {
+    showMessage('Select the level, programme, course and lecturer first.');
     return;
-
   }
-
 
   if (typeof Html5Qrcode === 'undefined') {
-
-    message.textContent =
-      'Scanner library could not load. Connect to the internet and refresh.';
-
+    showMessage('Scanner library could not load. Connect to the internet and refresh.');
     return;
-
   }
-
 
   try {
-
     qrScanner = new Html5Qrcode('reader');
 
-
     await qrScanner.start(
-
       { facingMode: 'environment' },
-
-      {
-
-        fps: 10,
-
-        qrbox: {
-
-          width: 250,
-
-          height: 250
-
-        }
-
-      },
-
+      { fps: 10, qrbox: { width: 250, height: 250 } },
       async decodedText => {
-
-        document.getElementById('qrid').value =
-          decodedText;
-
+        document.getElementById('qrid').value = decodedText;
         await stopScanner();
-
         await recordAttendance();
-
       }
-
     );
 
-
-    message.textContent =
-      'Camera scanner is ready.';
-
+    showMessage('Camera scanner is ready.');
   } catch (error) {
-
-    console.error('Scanner error:', error);
-
-    message.textContent =
-      'Camera could not start. Allow camera access and try again.';
-
+    console.error(error);
+    showMessage('Camera could not start. Allow camera access and try again.');
   }
-
 }
-
-
-// ======================================
-// STOP QR CODE SCANNER
-// ======================================
 
 async function stopScanner() {
-
   if (qrScanner && qrScanner.isScanning) {
-
     await qrScanner.stop();
-
     qrScanner.clear();
-
     qrScanner = null;
-
   }
-
 }
-
-
-// ======================================
-// SERVICE WORKER / OFFLINE SUPPORT
-// ======================================
 
 if ('serviceWorker' in navigator) {
-
   window.addEventListener('load', () => {
-
     navigator.serviceWorker.register('./sw.js')
-
-      .then(() => {
-
-        console.log('Offline mode activated');
-
-      })
-
-      .catch(error => {
-
-        console.error('Offline setup failed:', error);
-
-      });
-
+      .then(() => console.log('Offline mode activated'))
+      .catch(error => console.error('Offline setup failed:', error));
   });
-
 }
-
 </script>
 
 </body>
