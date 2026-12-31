@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -66,6 +67,7 @@ button {
   font-size: 16px;
   font-weight: bold;
   margin-top: 8px;
+  cursor: pointer;
 }
 
 button.secondary {
@@ -115,6 +117,27 @@ button.secondary {
   display: none;
 }
 
+#logoutBar {
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  padding: 15px 18px;
+  background: white;
+}
+
+#adminLogoutTop {
+  display: block !important;
+  visibility: visible !important;
+  opacity: 1 !important;
+  width: auto;
+  background: #dc2626;
+  color: white;
+  padding: 12px 20px;
+  margin: 0;
+  border-radius: 8px;
+  font-weight: bold;
+}
+
 #reader {
   width: 100%;
   margin: 15px 0;
@@ -127,11 +150,14 @@ button.secondary {
 <!-- ADMINISTRATOR LOGIN -->
 
 <div id="loginScreen">
+
   <h2>BLACoE Administrator Login</h2>
   <p>Digital Attendance System</p>
 
   <form onsubmit="adminLogin(event)">
+
     <label for="adminEmail">Administrator Gmail</label>
+
     <input
       type="email"
       id="adminEmail"
@@ -140,6 +166,7 @@ button.secondary {
     >
 
     <label for="adminPassword">Administrator Password</label>
+
     <input
       type="password"
       id="adminPassword"
@@ -148,157 +175,218 @@ button.secondary {
     >
 
     <button type="submit">Login</button>
+
   </form>
 
   <p id="loginMessage"></p>
+
 </div>
+
 
 <!-- ATTENDANCE DASHBOARD -->
 
 <div id="dashboard">
 
-<div style="display:flex;justify-content:flex-end;padding:15px 18px;background:#ffffff;">
-  <button
-    type="button"
-    onclick="adminLogout()"
-    style="width:auto;background:#dc2626;color:#ffffff;padding:12px 20px;margin:0;border-radius:8px;font-weight:bold;display:block;"
-  >
-    Administrator Logout
-  </button>
-</div>
-<header>
-  <h2>BIA LAMPLIGHTER COLLEGE</h2>
-  <p>Digital Student Attendance System</p>
-  <p>Level 300 | B.Ed JHS Education</p>
-</header>
+  <!-- ADMINISTRATOR LOGOUT BAR -->
 
-<main>
-
-  <section class="card">
-    <div class="status">
-      <strong>System connection</strong>
-      <strong id="connection">Checking...</strong>
-    </div>
-    <p class="small">
-      Attendance records are saved on this device.
-    </p>
-  </section>
-
-  <section class="card">
-    <h3>Attendance overview</h3>
-
-    <div class="stat">
-      <span>Saved records</span>
-      <strong id="total">0</strong>
-    </div>
-
-    <div class="stat">
-      <span>Pending synchronisation</span>
-      <strong id="pending">0</strong>
-    </div>
-  </section>
-
-  <section class="card">
-    <h3>Record attendance</h3>
-
-    <label for="session">Session name</label>
-    <input
-      id="session"
-      placeholder="e.g. English Language"
-    >
-
-    <label for="qrid">Student QR Code ID</label>
-    <input
-      id="qrid"
-      placeholder="Enter QR Code ID"
-    >
-
-    <div id="reader"></div>
+  <div id="logoutBar">
 
     <button
       type="button"
-      class="secondary"
-      onclick="startScanner()"
-    >
-      Open QR Code Scanner
-    </button>
-
-    <button
-      type="button"
-      class="secondary"
-      onclick="stopScanner()"
-    >
-      Stop Scanner
-    </button>
-
-    <button
-      type="button"
-      onclick="recordAttendance()"
-    >
-      Save Attendance
-    </button>
-
-    <div id="message"></div>
-  </section>
-
-  <section class="card">
-    <h3>Recent attendance</h3>
-
-    <div id="records">
-      No attendance records yet.
-    </div>
-
-    <button
-      class="secondary"
-      onclick="exportRecords()"
-    >
-      Export attendance backup
-    </button>
-  </section>
-
-  <section class="card">
-    <button
-      class="secondary"
+      id="adminLogoutTop"
       onclick="adminLogout()"
     >
       Administrator Logout
     </button>
-  </section>
 
-</main>
+  </div>
+
+
+  <header>
+
+    <h2>BIA LAMPLIGHTER COLLEGE</h2>
+
+    <p>Digital Student Attendance System</p>
+
+    <p>Level 300 | B.Ed JHS Education</p>
+
+  </header>
+
+
+  <main>
+
+    <!-- SYSTEM CONNECTION -->
+
+    <section class="card">
+
+      <div class="status">
+
+        <strong>System connection</strong>
+
+        <strong id="connection">Checking...</strong>
+
+      </div>
+
+      <p class="small">
+        Attendance records are saved on this device.
+      </p>
+
+    </section>
+
+
+    <!-- ATTENDANCE OVERVIEW -->
+
+    <section class="card">
+
+      <h3>Attendance overview</h3>
+
+      <div class="stat">
+
+        <span>Saved records</span>
+
+        <strong id="total">0</strong>
+
+      </div>
+
+      <div class="stat">
+
+        <span>Pending synchronisation</span>
+
+        <strong id="pending">0</strong>
+
+      </div>
+
+    </section>
+
+
+    <!-- RECORD ATTENDANCE -->
+
+    <section class="card">
+
+      <h3>Record attendance</h3>
+
+      <label for="session">Session name</label>
+
+      <input
+        id="session"
+        placeholder="e.g. English Language"
+      >
+
+      <label for="qrid">Student QR Code ID</label>
+
+      <input
+        id="qrid"
+        placeholder="Enter QR Code ID"
+      >
+
+      <div id="reader"></div>
+
+      <button
+        type="button"
+        class="secondary"
+        onclick="startScanner()"
+      >
+        Open QR Code Scanner
+      </button>
+
+      <button
+        type="button"
+        class="secondary"
+        onclick="stopScanner()"
+      >
+        Stop Scanner
+      </button>
+
+      <button
+        type="button"
+        onclick="recordAttendance()"
+      >
+        Save Attendance
+      </button>
+
+      <div id="message"></div>
+
+    </section>
+
+
+    <!-- RECENT ATTENDANCE -->
+
+    <section class="card">
+
+      <h3>Recent attendance</h3>
+
+      <div id="records">
+        No attendance records yet.
+      </div>
+
+      <button
+        type="button"
+        class="secondary"
+        onclick="exportRecords()"
+      >
+        Export attendance backup
+      </button>
+
+    </section>
+
+  </main>
+
 </div>
+
 
 <!-- QR SCANNER LIBRARY -->
 
 <script src="https://unpkg.com/html5-qrcode"></script>
 
+
 <!-- FIREBASE LIBRARIES -->
 
 <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
+
 <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
 
+
 <script>
+
+// ======================================
 // GOOGLE APPS SCRIPT API
+// ======================================
 
 const API_URL = "https://script.google.com/macros/s/AKfycbx6vFCyoERD8jlMKTOZsMvoabaGFnkGWuZVK5RYxsFS2ikDMsIOyAJJh1glf_tlcufbQg/exec";
+
+
+// ======================================
 // FIREBASE CONFIGURATION
+// ======================================
 
 const firebaseConfig = {
+
   apiKey: "AIzaSyA5dtZgXuSQbl55fXi9UaqhQ4T1zqYOp50",
+
   authDomain: "blacoe-digital-attendance.firebaseapp.com",
+
   projectId: "blacoe-digital-attendance",
+
   storageBucket: "blacoe-digital-attendance.firebasestorage.app",
+
   messagingSenderId: "893404333641",
+
   appId: "1:893404333641:web:187fcfaa4e6d08ae046198"
+
 };
+
 
 firebase.initializeApp(firebaseConfig);
 
 const auth = firebase.auth();
 
+
+// ======================================
 // ADMINISTRATOR LOGIN
+// ======================================
 
 async function adminLogin(event) {
+
   event.preventDefault();
 
   const email =
@@ -313,30 +401,63 @@ async function adminLogin(event) {
   message.textContent = 'Signing in...';
 
   try {
-    await auth.signInWithEmailAndPassword(email, password);
+
+    await auth.signInWithEmailAndPassword(
+      email,
+      password
+    );
 
     message.textContent = 'Login successful.';
 
   } catch (error) {
+
+    console.error('Login error:', error);
+
     message.textContent =
       'Login failed. Check your Gmail and password.';
+
   }
+
 }
 
+
+// ======================================
 // ADMINISTRATOR LOGOUT
+// ======================================
 
 async function adminLogout() {
-  await stopScanner();
 
   try {
+
+    await stopScanner();
+
     await auth.signOut();
+
+    document.getElementById('loginMessage').textContent =
+      'You have successfully logged out.';
+
   } catch (error) {
-    document.getElementById('message').textContent =
-      'Could not log out. Please try again.';
+
+    console.error('Logout error:', error);
+
+    const message =
+      document.getElementById('message');
+
+    if (message) {
+
+      message.textContent =
+        'Could not log out. Please try again.';
+
+    }
+
   }
+
 }
 
+
+// ======================================
 // CONTROL ACCESS TO DASHBOARD
+// ======================================
 
 auth.onAuthStateChanged(user => {
 
@@ -346,42 +467,78 @@ auth.onAuthStateChanged(user => {
   const dashboard =
     document.getElementById('dashboard');
 
+  const logoutButton =
+    document.getElementById('adminLogoutTop');
+
   if (user) {
+
+    // Hide login screen
+
     loginScreen.style.display = 'none';
+
+
+    // Show dashboard
+
     dashboard.style.display = 'block';
-#dashboard > button {
-  display: block !important;
-  visibility: visible !important;
-  opacity: 1 !important;
-  width: auto !important;
-  background: #dc2626 !important;
-  color: white !important;
-  margin: 15px 18px !important;
-  padding: 12px 20px !important;
-}
+
+
+    // Force logout button to remain visible
+
+    logoutButton.style.display = 'block';
+
+    logoutButton.style.visibility = 'visible';
+
+    logoutButton.style.opacity = '1';
+
+
+    // Open local attendance database
+
     openDatabase().then(() => {
+
       updateConnection();
+
       refreshRecords();
-    }).catch(() => {
+
+    }).catch(error => {
+
+      console.error('Database error:', error);
+
       document.getElementById('message').textContent =
         'Local database could not be opened.';
+
     });
 
   } else {
+
+    // Hide dashboard
+
     dashboard.style.display = 'none';
-    #dashboard > button {
+
+
+    // Show administrator login
+
+    loginScreen.style.display = 'block';
+
+  }
 
 });
 
+
+// ======================================
 // LOCAL ATTENDANCE DATABASE
+// ======================================
 
 const DB_NAME = 'BIAAttendanceDB';
+
 const STORE = 'attendance';
 
 let db;
+
 let qrScanner;
 
+
 function openDatabase() {
+
   return new Promise((resolve, reject) => {
 
     const request = indexedDB.open(DB_NAME, 1);
@@ -391,24 +548,40 @@ function openDatabase() {
       const database = event.target.result;
 
       if (!database.objectStoreNames.contains(STORE)) {
+
         database.createObjectStore(STORE, {
           keyPath: 'recordId'
         });
+
       }
+
     };
 
     request.onsuccess = () => {
+
       db = request.result;
+
       resolve(db);
+
     };
 
     request.onerror = () => {
+
       reject(request.error);
+
     };
+
   });
+
 }
 
+
+// ======================================
+// SAVE LOCAL ATTENDANCE RECORD
+// ======================================
+
 function saveRecord(record) {
+
   return new Promise((resolve, reject) => {
 
     const transaction = db.transaction(
@@ -421,12 +594,22 @@ function saveRecord(record) {
     transaction.oncomplete = resolve;
 
     transaction.onerror = () => {
+
       reject(transaction.error);
+
     };
+
   });
+
 }
 
+
+// ======================================
+// GET ATTENDANCE RECORDS
+// ======================================
+
 function getRecords() {
+
   return new Promise((resolve, reject) => {
 
     const transaction = db.transaction(
@@ -438,88 +621,145 @@ function getRecords() {
       transaction.objectStore(STORE).getAll();
 
     request.onsuccess = () => {
+
       resolve(request.result);
+
     };
 
     request.onerror = () => {
+
       reject(request.error);
+
     };
+
   });
+
 }
 
 
-// RECORD ATTENDANCE AND SYNC WITH GOOGLE SHEETS
+// ======================================
+// RECORD ATTENDANCE AND SYNC WITH SHEETS
+// ======================================
 
 async function recordAttendance() {
 
-  const qr = document.getElementById('qrid').value.trim();
-  const session = document.getElementById('session').value.trim();
-  const message = document.getElementById('message');
+  const qr =
+    document.getElementById('qrid').value.trim();
+
+  const session =
+    document.getElementById('session').value.trim();
+
+  const message =
+    document.getElementById('message');
+
 
   // Check required information
+
   if (!qr || !session) {
+
     message.textContent =
       'Please enter the session name and QR Code ID.';
+
     return;
+
   }
 
+
   // Check administrator login
+
   const user = auth.currentUser;
 
   if (!user) {
+
     message.textContent =
       'Please log in as administrator first.';
+
     return;
+
   }
+
 
   try {
 
     message.textContent =
       'Verifying administrator and sending attendance...';
 
+
     // Get Firebase authentication token
+
     const idToken = await user.getIdToken();
 
+
     // Send attendance to Google Apps Script
+
     const response = await fetch(API_URL, {
+
       method: 'POST',
+
       body: JSON.stringify({
+
         action: 'recordAttendance',
+
         idToken: idToken,
+
         sessionId: session,
+
         qrCodeId: qr
+
       })
+
     });
 
+
     // Read API response
+
     const result = await response.json();
 
-    // Check whether Google Sheets accepted attendance
+
+    // Check server response
+
     if (!result.success) {
+
       throw new Error(
         result.message || 'Attendance could not be recorded.'
       );
+
     }
 
-    // Save a local backup after successful server response
+
+    // Save local backup after successful server response
+
     const record = {
+
       recordId: crypto.randomUUID(),
+
       qrCodeId: qr,
+
       session: session,
+
       timestamp: new Date().toISOString(),
+
       status: 'Synchronized'
+
     };
+
 
     await saveRecord(record);
 
+
     // Clear QR input
+
     document.getElementById('qrid').value = '';
 
+
     // Show success message
+
     message.textContent =
       'SUCCESS! Attendance recorded in Google Sheets.';
 
+
     // Refresh attendance overview
+
     await refreshRecords();
 
   } catch (error) {
@@ -530,32 +770,45 @@ async function recordAttendance() {
       'Attendance failed: ' + error.message;
 
   }
+
 }
 
+
+// ======================================
 // DISPLAY ATTENDANCE
+// ======================================
 
 async function refreshRecords() {
 
   const records = await getRecords();
 
+
   document.getElementById('total').textContent =
     records.length;
+
 
   document.getElementById('pending').textContent =
     records.filter(record =>
       record.status === 'Pending synchronisation'
     ).length;
 
+
   const container =
     document.getElementById('records');
 
+
   if (!records.length) {
+
     container.textContent =
       'No attendance records yet.';
+
     return;
+
   }
 
+
   container.innerHTML = '';
+
 
   records.slice().reverse().slice(0, 10).forEach(record => {
 
@@ -563,84 +816,133 @@ async function refreshRecords() {
 
     item.className = 'record';
 
+
     const date =
       new Date(record.timestamp).toLocaleString();
+
 
     item.textContent =
       record.qrCodeId + ' | ' +
       record.session + ' | ' + date;
 
+
     container.appendChild(item);
+
   });
+
 }
 
+
+// ======================================
 // EXPORT ATTENDANCE BACKUP
+// ======================================
 
 function exportRecords() {
 
   getRecords().then(records => {
 
     const blob = new Blob(
+
       [JSON.stringify(records, null, 2)],
+
       { type: 'application/json' }
+
     );
 
+
     const url = URL.createObjectURL(blob);
+
 
     const link = document.createElement('a');
 
     link.href = url;
+
     link.download = 'BIA-attendance-backup.json';
 
     link.click();
 
+
     URL.revokeObjectURL(url);
+
+  }).catch(error => {
+
+    console.error('Export error:', error);
+
+    alert('Could not export attendance records.');
+
   });
+
 }
 
+
+// ======================================
 // INTERNET CONNECTION STATUS
+// ======================================
 
 function updateConnection() {
 
   document.getElementById('connection').textContent =
     navigator.onLine ? 'Online' : 'Offline';
+
 }
 
+
 window.addEventListener('online', updateConnection);
+
 window.addEventListener('offline', updateConnection);
 
+
+// ======================================
 // QR CODE SCANNER
+// ======================================
 
 async function startScanner() {
 
   const message =
     document.getElementById('message');
 
+
   if (!document.getElementById('session').value.trim()) {
+
     message.textContent =
       'Enter the session name first.';
+
     return;
+
   }
 
+
   if (typeof Html5Qrcode === 'undefined') {
+
     message.textContent =
       'Scanner library could not load. Connect to the internet and refresh.';
+
     return;
+
   }
+
 
   try {
 
     qrScanner = new Html5Qrcode('reader');
 
+
     await qrScanner.start(
+
       { facingMode: 'environment' },
 
       {
+
         fps: 10,
+
         qrbox: {
+
           width: 250,
+
           height: 250
+
         }
+
       },
 
       async decodedText => {
@@ -651,18 +953,30 @@ async function startScanner() {
         await stopScanner();
 
         await recordAttendance();
+
       }
+
     );
+
 
     message.textContent =
       'Camera scanner is ready.';
 
   } catch (error) {
 
+    console.error('Scanner error:', error);
+
     message.textContent =
       'Camera could not start. Allow camera access and try again.';
+
   }
+
 }
+
+
+// ======================================
+// STOP QR CODE SCANNER
+// ======================================
 
 async function stopScanner() {
 
@@ -673,21 +987,36 @@ async function stopScanner() {
     qrScanner.clear();
 
     qrScanner = null;
+
   }
+
 }
 
+
+// ======================================
 // SERVICE WORKER / OFFLINE SUPPORT
+// ======================================
 
 if ('serviceWorker' in navigator) {
 
   window.addEventListener('load', () => {
 
     navigator.serviceWorker.register('./sw.js')
-      .then(() => console.log('Offline mode activated'))
-      .catch(error =>
-        console.error('Offline setup failed:', error)
-      );
+
+      .then(() => {
+
+        console.log('Offline mode activated');
+
+      })
+
+      .catch(error => {
+
+        console.error('Offline setup failed:', error);
+
+      });
+
   });
+
 }
 
 </script>
