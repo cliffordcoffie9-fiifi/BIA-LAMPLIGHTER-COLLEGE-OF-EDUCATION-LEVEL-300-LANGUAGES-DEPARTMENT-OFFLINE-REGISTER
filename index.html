@@ -353,6 +353,16 @@ auth.onAuthStateChanged(user => {
 
   } else {
     dashboard.style.display = 'none';
+    #dashboard > button {
+  display: block !important;
+  visibility: visible !important;
+  opacity: 1 !important;
+  width: auto !important;
+  background: #dc2626 !important;
+  color: white !important;
+  margin: 15px 18px !important;
+  padding: 12px 20px !important;
+}
     loginScreen.style.display = 'block';
   }
 });
