@@ -429,7 +429,6 @@ function getRecords() {
   });
 }
 
-// RECORD ATTENDANCE
 
 // RECORD ATTENDANCE AND SYNC WITH GOOGLE SHEETS
 
@@ -439,24 +438,31 @@ async function recordAttendance() {
   const session = document.getElementById('session').value.trim();
   const message = document.getElementById('message');
 
+  // Check required information
   if (!qr || !session) {
-    message.textContent = 'Enter session name and QR Code ID.';
+    message.textContent =
+      'Please enter the session name and QR Code ID.';
     return;
   }
 
+  // Check administrator login
   const user = auth.currentUser;
 
   if (!user) {
-    message.textContent = 'Please log in first.';
+    message.textContent =
+      'Please log in as administrator first.';
     return;
   }
 
   try {
 
-    message.textContent = 'Sending attendance...';
+    message.textContent =
+      'Verifying administrator and sending attendance...';
 
+    // Get Firebase authentication token
     const idToken = await user.getIdToken();
 
+    // Send attendance to Google Apps Script
     const response = await fetch(API_URL, {
       method: 'POST',
       body: JSON.stringify({
@@ -467,12 +473,17 @@ async function recordAttendance() {
       })
     });
 
+    // Read API response
     const result = await response.json();
 
+    // Check whether Google Sheets accepted attendance
     if (!result.success) {
-      throw new Error(result.message || 'Attendance was rejected.');
+      throw new Error(
+        result.message || 'Attendance could not be recorded.'
+      );
     }
 
+    // Save a local backup after successful server response
     const record = {
       recordId: crypto.randomUUID(),
       qrCodeId: qr,
@@ -483,71 +494,23 @@ async function recordAttendance() {
 
     await saveRecord(record);
 
+    // Clear QR input
     document.getElementById('qrid').value = '';
 
+    // Show success message
     message.textContent =
-      'Success! Attendance saved to Google Sheets.';
+      'SUCCESS! Attendance recorded in Google Sheets.';
 
+    // Refresh attendance overview
     await refreshRecords();
 
   } catch (error) {
 
-    message.textContent =
-      'Attendance sync failed: ' + error.message;
-
-  }
-
-  const qr =
-    document.getElementById('qrid').value.trim();
-
-  const session =
-    document.getElementById('session').value.trim();
-
-  const message =
-    document.getElementById('message');
-
-  if (!qr || !session) {
-    message.textContent =
-      'Please enter the session name and QR Code ID.';
-    return;
-  }
-
-  const records = await getRecords();
-
-  const duplicate = records.some(record =>
-    record.qrCodeId === qr &&
-    record.session === session
-  );
-
-  if (duplicate) {
-    message.textContent =
-      'This student has already been recorded for this session.';
-    return;
-  }
-
-  const record = {
-    recordId: crypto.randomUUID(),
-    qrCodeId: qr,
-    session: session,
-    timestamp: new Date().toISOString(),
-    status: 'Pending synchronisation'
-  };
-
-  try {
-
-    await saveRecord(record);
-
-    document.getElementById('qrid').value = '';
+    console.error('Attendance error:', error);
 
     message.textContent =
-      'Attendance saved successfully!';
+      'Attendance failed: ' + error.message;
 
-    await refreshRecords();
-
-  } catch (error) {
-
-    message.textContent =
-      'Could not save attendance.';
   }
 }
 
