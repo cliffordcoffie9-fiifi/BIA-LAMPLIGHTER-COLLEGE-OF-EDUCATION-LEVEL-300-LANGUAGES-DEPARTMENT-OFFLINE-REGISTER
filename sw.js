@@ -1,11 +1,11 @@
-
-const CACHE_NAME = 'bia-attendance-v1';
+const CACHE_NAME = 'bia-attendance-v2';
 
 const FILES_TO_CACHE = [
   './',
   './index.html'
 ];
 
+// INSTALL NEW VERSION
 self.addEventListener('install', event => {
   event.waitUntil(
     caches.open(CACHE_NAME)
@@ -14,6 +14,7 @@ self.addEventListener('install', event => {
   );
 });
 
+// ACTIVATE NEW VERSION AND DELETE OLD CACHE
 self.addEventListener('activate', event => {
   event.waitUntil(
     caches.keys().then(keys =>
@@ -26,18 +27,36 @@ self.addEventListener('activate', event => {
   );
 });
 
+// LOAD LATEST PAGE FROM INTERNET FIRST
 self.addEventListener('fetch', event => {
+
   if (event.request.method !== 'GET') return;
+
+  if (event.request.mode === 'navigate') {
+
+    event.respondWith(
+      fetch(event.request)
+        .then(response => {
+          const copy = response.clone();
+
+          caches.open(CACHE_NAME).then(cache => {
+            cache.put('./index.html', copy);
+          });
+
+          return response;
+        })
+        .catch(() =>
+          caches.match('./index.html')
+        )
+    );
+
+    return;
+  }
 
   event.respondWith(
     caches.match(event.request).then(cached => {
-      if (cached) return cached;
-
-      return fetch(event.request).catch(() => {
-        if (event.request.mode === 'navigate') {
-          return caches.match('./index.html');
-        }
-      });
+      return cached || fetch(event.request);
     })
   );
+
 });
