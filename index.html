@@ -431,7 +431,71 @@ function getRecords() {
 
 // RECORD ATTENDANCE
 
+// RECORD ATTENDANCE AND SYNC WITH GOOGLE SHEETS
+
 async function recordAttendance() {
+
+  const qr = document.getElementById('qrid').value.trim();
+  const session = document.getElementById('session').value.trim();
+  const message = document.getElementById('message');
+
+  if (!qr || !session) {
+    message.textContent = 'Enter session name and QR Code ID.';
+    return;
+  }
+
+  const user = auth.currentUser;
+
+  if (!user) {
+    message.textContent = 'Please log in first.';
+    return;
+  }
+
+  try {
+
+    message.textContent = 'Sending attendance...';
+
+    const idToken = await user.getIdToken();
+
+    const response = await fetch(API_URL, {
+      method: 'POST',
+      body: JSON.stringify({
+        action: 'recordAttendance',
+        idToken: idToken,
+        sessionId: session,
+        qrCodeId: qr
+      })
+    });
+
+    const result = await response.json();
+
+    if (!result.success) {
+      throw new Error(result.message || 'Attendance was rejected.');
+    }
+
+    const record = {
+      recordId: crypto.randomUUID(),
+      qrCodeId: qr,
+      session: session,
+      timestamp: new Date().toISOString(),
+      status: 'Synchronized'
+    };
+
+    await saveRecord(record);
+
+    document.getElementById('qrid').value = '';
+
+    message.textContent =
+      'Success! Attendance saved to Google Sheets.';
+
+    await refreshRecords();
+
+  } catch (error) {
+
+    message.textContent =
+      'Attendance sync failed: ' + error.message;
+
+  }
 
   const qr =
     document.getElementById('qrid').value.trim();
