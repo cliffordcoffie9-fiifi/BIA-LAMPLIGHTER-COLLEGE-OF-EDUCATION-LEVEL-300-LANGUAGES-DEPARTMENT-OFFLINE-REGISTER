@@ -156,9 +156,16 @@ button.secondary {
 <!-- ATTENDANCE DASHBOARD -->
 
 <div id="dashboard">
-<button onclick="adminLogout()" style="background:#dc2626;color:white;padding:10px 16px;border:0;border-radius:6px;cursor:pointer;">
-  Administrator Logout
-</button>
+
+<div style="display:flex;justify-content:flex-end;padding:15px 18px;background:#ffffff;">
+  <button
+    type="button"
+    onclick="adminLogout()"
+    style="width:auto;background:#dc2626;color:#ffffff;padding:12px 20px;margin:0;border-radius:8px;font-weight:bold;display:block;"
+  >
+    Administrator Logout
+  </button>
+</div>
 <header>
   <h2>BIA LAMPLIGHTER COLLEGE</h2>
   <p>Digital Student Attendance System</p>
@@ -363,17 +370,7 @@ auth.onAuthStateChanged(user => {
   } else {
     dashboard.style.display = 'none';
     #dashboard > button {
-  display: block !important;
-  visibility: visible !important;
-  opacity: 1 !important;
-  width: auto !important;
-  background: #dc2626 !important;
-  color: white !important;
-  margin: 15px 18px !important;
-  padding: 12px 20px !important;
-}
-    loginScreen.style.display = 'block';
-  }
+
 });
 
 // LOCAL ATTENDANCE DATABASE
