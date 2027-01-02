@@ -874,6 +874,58 @@ if ('serviceWorker' in navigator) {
   });
 }
 </script>
+<section id="platformCollegeRegistration" style="display:none;padding:20px;background:white;margin:20px;border-radius:12px;">
+  <h2>Platform Admin – Register College</h2>
 
+  <input id="newCollegeId" type="text" placeholder="Enter College ID">
+  <input id="newCollegeName" type="text" placeholder="Enter College Name">
+
+  <button onclick="registerNewCollege()">Register College</button>
+
+  <p id="collegeRegistrationMessage"></p>
+</section>
+
+<script>
+async function registerNewCollege() {
+  const collegeId = document.getElementById('newCollegeId').value.trim();
+  const collegeName = document.getElementById('newCollegeName').value.trim();
+  const message = document.getElementById('collegeRegistrationMessage');
+
+  if (!collegeId || !collegeName) {
+    message.textContent = 'Enter both College ID and College Name.';
+    return;
+  }
+
+  try {
+    const user = firebase.auth().currentUser;
+    if (!user) throw new Error('Please log in first.');
+
+    const idToken = await user.getIdToken();
+
+    const response = await fetch(API_URL, {
+      method: 'POST',
+      headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+      body: JSON.stringify({
+        action: 'registerCollege',
+        idToken: idToken,
+        details: {
+          collegeId: collegeId,
+          collegeName: collegeName
+        }
+      })
+    });
+
+    const result = await response.json();
+    if (!result.success) throw new Error(result.message);
+
+    message.textContent = result.message;
+    document.getElementById('newCollegeId').value = '';
+    document.getElementById('newCollegeName').value = '';
+
+  } catch (error) {
+    message.textContent = 'Registration failed: ' + error.message;
+  }
+}
+</script>
 </body>
 </html>
