@@ -281,6 +281,8 @@ auth.onAuthStateChanged(async user => {
   document.getElementById('dashboard').style.display = user ? 'block' : 'none';
 
   if (user) {
+    document.getElementById('platformCollegeRegistration').style.display =
+  user.uid === 'jgrFejObv4Z9VnXzUL6FAGYUhfw1' ? 'block' : 'none';
     try {
       await openDatabase();
       updateConnection();
